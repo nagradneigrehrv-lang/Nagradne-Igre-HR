@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nagradne Igre</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Banner */
+    .big-banner {
+      background: linear-gradient(90deg, #ff4d4d, #ff9999);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.2rem;
+      position: fixed;
+      top: -100px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      animation: slideInTop 1s ease-out forwards;
+    }
+
+    @keyframes slideInTop {
+      from { top: -100px; }
+      to { top: 0; }
+    }
+
+    @keyframes slideOutTop {
+      from { top: 0; }
+      to { top: -100px; }
+    }
+
+    /* Nagradne igre */
+    .games-container {
+      display: flex;
+      gap: 20px;
+      padding: 120px 20px 20px; /* dodan padding top zbog bannera */
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .game-card {
+      background: red;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Podsjetna kartica */
+    .reminder-card {
+      display: none;
+      background-color: #ffcccc;
+      border: 1px solid #cc0000;
+      border-radius: 10px;
+      padding: 12px 40px 12px 12px;
+      margin: 20px auto;
+      max-width: 500px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #660000;
+      position: relative;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #660000;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      color: #cc0000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Veliki banner -->
+  <div class="big-banner">
+    🎉 Danas je dobitnik 200€ na Aircash kartici: Kristijan! 🎉
+  </div>
+
+  <!-- Kartice igara -->
+  <div class="games-container">
+    <div class="game-card">
+      <h3>iPhone 16</h3>
+      <p>Izvlačenje: 31.08.2025. u 17h</p>
+    </div>
+
+    <div class="game-card">
+      <h3>200€ Aircash kartica</h3>
+      <p>Izvlačenje: 07.09.2025.</p>
+    </div>
+  </div>
+
+  <!-- Podsjetna kartica -->
+  <div class="reminder-card" id="reminder">
+    Kristijan je osvojio 200€ na Aircash kartici – čestitamo! 🎉
+    <span class="close-btn">&times;</span>
+  </div>
+
+  <script>
+    const banner = document.querySelector(".big-banner");
+    const reminderCard = document.querySelector("#reminder");
+    const closeBtn = document.querySelector(".close-btn");
+
+    // Banner nestaje nakon 10s
+    setTimeout(() => {
+      banner.style.animation = "slideOutTop 1s ease-in forwards";
+      setTimeout(() => {
+        banner.style.display = "none";
+        // prikaži podsjetnik s fade-in efektom
+        reminderCard.style.display = "block";
+
+        // automatsko gašenje nakon 30s
+        setTimeout(() => {
+          reminderCard.style.display = "none";
+        }, 30000);
+
+      }, 1000);
+    }, 10000);
+
+    // Ručno zatvaranje podsjetnika
+    closeBtn.addEventListener("click", () => {
+      reminderCard.style.display = "none";
+    });
+  </script>
+</body>
+</html>
